@@ -1,0 +1,22 @@
+# Local settings, Apple assets, credentials, captures and runtime output.
+config.toml
+work/
+external/
+*.pcap
+*.pcapng
+*.dmg
+*.chunklist
+*.ipsw
+*.img
+*.qcow2
+*.log
+*.jsonl
+*.zip
+*.tar
+*.gz
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store

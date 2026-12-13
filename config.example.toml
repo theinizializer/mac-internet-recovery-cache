@@ -1,0 +1,15 @@
+# Copy to config.toml and adapt to the image actually requested by your Mac.
+# Defaults reproduce the successful A2179 / MacBookAir9,1 test.
+[recovery]
+content_root = "/srv/apple-recovery"
+image_relative_dir = "content/downloads/52/42/093-10615/f1wx7fb81oy1x1l3d5kjfce2iurbhw9qbk/RecoveryImage"
+dmg_size = 888615275
+chunklist_size = 3352
+
+[verification]
+# Optional external OpenCorePkg checkout, needed only by client-recovery.py.
+# The upstream code and Apple images are not distributed in this repository.
+macrecovery_path = "external/OpenCorePkg/Utilities/macrecovery/macrecovery.py"
+
+[display]
+timezone = "UTC"
