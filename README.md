@@ -2,9 +2,11 @@
 
 Server HTTP locale e strumenti diagnostici per Internet Recovery dei Mac Intel, con **Internet via Ethernet e Wi-Fi dedicato al Mac**.
 
-Il progetto nasce dal recupero riuscito di un **MacBook Air A2179 del 2020, Intel con T2 (MacBookAir9,1)**, usando un ThinkPad con CachyOS e scheda MediaTek MT7921. Il Mac aveva mostrato errori 2003F/2004F e download interrotti. La configurazione finale ha completato l’invio di **888.615.275 byte, 85 blocchi, in circa 26 minuti e 51 secondi**; l’utilizzatore ha confermato il recupero sul Mac.
+Il progetto nasce da un tentativo di recupero di un **MacBook Air A2179 del 2020, Intel con T2 (MacBookAir9,1)**, usando un ThinkPad con CachyOS e scheda MediaTek MT7921. Il Mac aveva mostrato errori 2003F/2004F e download interrotti. Un tentativo ha completato l’invio di **888.615.275 byte, 85 blocchi, in circa 26 minuti e 51 secondi**, raggiungendo sul Mac la scelta della lingua e le schermate iniziali di Recovery.
 
-È una configurazione sperimentale verificata su quel caso, non un ripristino DFU e non un emulatore del chip T2. La versione pubblicata rende configurabili i percorsi della copia locale funzionante. Non contiene immagini Apple, account, numeri di serie o catture della sessione originale.
+**Stato aggiornato: il recupero completo non è confermato.** Nella schermata successiva il Mac richiedeva una connessione Wi-Fi, senza reti selezionabili secondo quanto riferito dall’utilizzatore; dopo il riavvio è tornato a Internet Recovery. Il trasferimento completo e l’avvio di Recovery sono un risultato parziale, non una conferma di attivazione o reinstallazione di macOS. Il problema successivo del Wi-Fi è ancora in diagnosi. La prima descrizione del progetto indicava erroneamente un recupero concluso.
+
+È una configurazione sperimentale verificata su quel caso, non un ripristino DFU e non un emulatore del chip T2. La versione pubblicata rende configurabili i percorsi della copia locale che ha completato il download. Non contiene immagini Apple, account, numeri di serie o catture della sessione originale.
 
 ## Come funziona
 
@@ -42,7 +44,7 @@ cd mac-internet-recovery-cache
 cp config.example.toml config.toml
 ```
 
-Modifica `config.toml` e colloca entrambi i file in `content_root/image_relative_dir`. La struttura sotto `content_root` deve riprodurre il percorso HTTP richiesto dal Mac. Imposta anche le dimensioni esatte dei due file. I valori di esempio corrispondono al prodotto Apple `093-10615` della prova riuscita: non presumere che vadano bene per un altro Mac o per una diversa versione di Recovery.
+Modifica `config.toml` e colloca entrambi i file in `content_root/image_relative_dir`. La struttura sotto `content_root` deve riprodurre il percorso HTTP richiesto dal Mac. Imposta anche le dimensioni esatte dei due file. I valori di esempio corrispondono al prodotto Apple `093-10615` della prova che ha completato il download: non presumere che vadano bene per un altro Mac o per una diversa versione di Recovery.
 
 La porta locale prevista è `10.42.0.1:80`; il profilo e la sottorete sono intenzionalmente fissi in questa versione. Per un uso diverso occorre adattare la configurazione di rete e il codice che la verifica.
 
@@ -136,7 +138,7 @@ python3 client-recovery.py apple --capture /percorso/packets.pcap --full-image
 
 Il client Apple usa l’identità del modello presente nella cattura e una sessione nuova; non crea account e non stampa i cookie. La cattura deve essere Ethernet PCAP little endian e contenere lo scambio iniziale entro i primi 500 pacchetti. Una VM o un client Linux non riproducono il firmware, il chip T2 o il Wi-Fi del Mac reale.
 
-L’arresto precedente all’85% non è stato attribuito con certezza a una sola causa. La prova finale ha usato una connessione Internet stabile, la sospensione delle scansioni e la regola di inoltro corretta. Un successo con queste condizioni non dimostra quale fattore causasse ogni errore precedente.
+L’arresto precedente all’85% non è stato attribuito con certezza a una sola causa. La prova che ha completato il download ha usato una connessione Internet stabile, la sospensione delle scansioni e la regola di inoltro corretta. Un successo con queste condizioni non dimostra quale fattore causasse ogni errore precedente.
 
 ## Test
 
